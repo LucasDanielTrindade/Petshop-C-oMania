@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Cadastrar | CãoMania PetShop</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Nunito:wght@400;600;700;800&family=Parisienne&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="auth.css">
+    </head>
+
+    <body>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <symbol id="paw" viewBox="0 0 64 64">
+                <ellipse cx="32" cy="43" rx="15" ry="12" />
+                <ellipse cx="12" cy="31" rx="7" ry="9" transform="rotate(-20 12 31)" />
+                <ellipse cx="25" cy="16" rx="7" ry="10" transform="rotate(-8 25 16)" />
+                <ellipse cx="39" cy="16" rx="7" ry="10" transform="rotate(8 39 16)" />
+                <ellipse cx="52" cy="31" rx="7" ry="9" transform="rotate(20 52 31)" />
+            </symbol>
+        </svg>
+        <div class="split">
+            <aside class="left">
+                <div class="brand">
+                    <a class="logo" href="http://127.0.0.1:5500/PaginaPrincipal/index.html" aria-label="CãoMania PetShop, página inicial">
+                        <svg class="paw" width="56" height="56" aria-hidden="true">
+                            <use href="#paw" />
+                        </svg>
+                        <span class="lt"><span class="script">CãoMania</span><span class="serif">PetShop</span></span>
+                    </a>
+                </div>
+                <!-- Painel da imagem: defina --painel-img em auth.css -->
+                <div class="visual" aria-hidden="true"><svg class="paw" viewBox="0 0 64 64">
+                        <use href="#paw" />
+                    </svg></div>
+            </aside>
+            <main class="right">
+                <div class="card">
+                    <h1 class="sr">Criar sua conta</h1>
+                    <svg class="avatar" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="currentColor"
+                        stroke-width="4">
+                        <circle cx="48" cy="48" r="45" />
+                        <circle cx="48" cy="38" r="13" />
+                        <path d="M22 78c4-14 14-20 26-20s22 6 26 20" />
+                    </svg>
+                    <!-- Conecte o action ao seu back-end -->
+                    <form id="loginForm" method="GET">
+                        <div class="field"><label class="sr" for="nome">Nome</label><input id="nome" name="nome"
+                                type="text" placeholder="Nome" autocomplete="name" required></div>
+                        <div class="field"><label class="sr" for="email">Email</label><input id="email" name="email"
+                                type="email" placeholder="Email" autocomplete="email" required></div>
+                        <div class="field pw"><label class="sr" for="senha">Senha</label><input id="senha" name="senha"
+                                type="password" placeholder="Senha" autocomplete="new-password" required><button
+                                class="eye" type="button" aria-label="Mostrar senha" aria-pressed="false"
+                                aria-controls="senha"><svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                    <path class="slash" d="M4 4l16 16" />
+                                </svg></button></div>
+                        <button class="btn primary" type="submit">Cadastrar</button>
+                    </form>
+                    <div class="or" role="separator">ou</div>
+                    <a href="http://127.0.0.1:5500/PaginaLogin/login.html" class="btn login" type="button">Já possui uma conta? Fazer Login.</a>
+                </div>
+            </main>
+        </div>
+        <script src="auth.js"></script>
+    </body>
+
+</html>

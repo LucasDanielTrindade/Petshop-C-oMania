@@ -1,0 +1,188 @@
+[
+  {
+    "id": 1,
+    "nome": "Ração premium",
+    "preco": 99.99,
+    "descricao": "Ração nutritiva e saborosa, desenvolvida para oferecer saúde, energia e bem-estar em cada refeição.",
+    "classe": "racoes",
+    "pets": [
+      "cachorro",
+      "gato"
+    ],
+    "nota": 4.3,
+    "avaliacoes": 29,
+    "imagem": "racao"
+  },
+  {
+    "id": 2,
+    "nome": "Bola Cravo",
+    "preco": 6.99,
+    "descricao": "Bola resistente com cravos para brincar, morder e se divertir sem parar.",
+    "classe": "brinquedos",
+    "pets": [
+      "cachorro"
+    ],
+    "nota": 4.5,
+    "avaliacoes": 35,
+    "imagem": "bola"
+  },
+  {
+    "id": 3,
+    "nome": "Cama Spike",
+    "preco": 129.99,
+    "descricao": "Cama macia e aconchegante, com borda alta para o descanso do seu pet.",
+    "classe": "acessorios",
+    "pets": [
+      "cachorro",
+      "gato"
+    ],
+    "nota": 5.0,
+    "avaliacoes": 22,
+    "imagem": "cama"
+  },
+  {
+    "id": 4,
+    "nome": "Ração Selections For Pet para Cães Adultos Médios/Grandes Sabor Carne e Frango",
+    "preco": 124.99,
+    "descricao": "Ração completa para cães adultos de porte médio e grande, com sabor carne e frango.",
+    "classe": "racoes",
+    "pets": [
+      "cachorro"
+    ],
+    "nota": 4.9,
+    "avaliacoes": 67,
+    "imagem": "racao"
+  },
+  {
+    "id": 5,
+    "nome": "Ração para Gatos Castrados Sabor Salmão",
+    "preco": 89.9,
+    "descricao": "Ração balanceada para gatos castrados, com salmão e controle de peso.",
+    "classe": "racoes",
+    "pets": [
+      "gato"
+    ],
+    "nota": 4.6,
+    "avaliacoes": 41,
+    "imagem": "racao"
+  },
+  {
+    "id": 6,
+    "nome": "Petisco Bifinho de Carne",
+    "preco": 14.9,
+    "descricao": "Bifinhos macios de carne, ótimos para treinar e premiar o seu cachorro.",
+    "classe": "petiscos",
+    "pets": [
+      "cachorro"
+    ],
+    "nota": 4.4,
+    "avaliacoes": 58,
+    "imagem": "petisco"
+  },
+  {
+    "id": 7,
+    "nome": "Petisco Cremoso para Gatos",
+    "preco": 9.9,
+    "descricao": "Petisco cremoso em sachê, irresistível para gatos de todas as idades.",
+    "classe": "petiscos",
+    "pets": [
+      "gato"
+    ],
+    "nota": 4.8,
+    "avaliacoes": 73,
+    "imagem": "petisco"
+  },
+  {
+    "id": 8,
+    "nome": "Ratinho de Pelúcia com Catnip",
+    "preco": 12.9,
+    "descricao": "Ratinho de pelúcia recheado com catnip para estimular a brincadeira.",
+    "classe": "brinquedos",
+    "pets": [
+      "gato"
+    ],
+    "nota": 4.7,
+    "avaliacoes": 31,
+    "imagem": "pelucia"
+  },
+  {
+    "id": 9,
+    "nome": "Corda Mordedor Trançada",
+    "preco": 18.9,
+    "descricao": "Corda trançada resistente, ideal para morder, puxar e cuidar dos dentes.",
+    "classe": "brinquedos",
+    "pets": [
+      "cachorro"
+    ],
+    "nota": 4.5,
+    "avaliacoes": 26,
+    "imagem": "corda"
+  },
+  {
+    "id": 10,
+    "nome": "Shampoo Neutro Pet 500 ml",
+    "preco": 24.9,
+    "descricao": "Shampoo neutro com fórmula suave para cães e gatos, deixa o pelo macio e cheiroso.",
+    "classe": "higiene",
+    "pets": [
+      "cachorro",
+      "gato"
+    ],
+    "nota": 4.6,
+    "avaliacoes": 88,
+    "imagem": "shampoo"
+  },
+  {
+    "id": 11,
+    "nome": "Escova Removedora de Pelos",
+    "preco": 29.9,
+    "descricao": "Escova com cerdas macias que remove pelos soltos e massageia a pele do pet.",
+    "classe": "higiene",
+    "pets": [
+      "cachorro",
+      "gato"
+    ],
+    "nota": 4.3,
+    "avaliacoes": 19,
+    "imagem": "escova"
+  },
+  {
+    "id": 12,
+    "nome": "Coleira Ajustável Preta",
+    "preco": 39.9,
+    "descricao": "Coleira ajustável e confortável, com fecho resistente e argola para identificação.",
+    "classe": "acessorios",
+    "pets": [
+      "cachorro"
+    ],
+    "nota": 4.7,
+    "avaliacoes": 44,
+    "imagem": "coleira"
+  },
+  {
+    "id": 13,
+    "nome": "Peitoral Confort para Gatos",
+    "preco": 49.9,
+    "descricao": "Peitoral leve e seguro para passeios com gatos, com ajuste fácil.",
+    "classe": "acessorios",
+    "pets": [
+      "gato"
+    ],
+    "nota": 4.5,
+    "avaliacoes": 17,
+    "imagem": "coleira"
+  },
+  {
+    "id": 14,
+    "nome": "Arranhador Torre de Sisal",
+    "preco": 159.9,
+    "descricao": "Torre arranhador revestida de sisal, com plataforma para o gato descansar.",
+    "classe": "acessorios",
+    "pets": [
+      "gato"
+    ],
+    "nota": 4.9,
+    "avaliacoes": 36,
+    "imagem": "arranhador"
+  }
+]
