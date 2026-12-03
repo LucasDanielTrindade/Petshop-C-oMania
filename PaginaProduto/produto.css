@@ -64,7 +64,7 @@ footer a:hover{color:var(--cream);text-decoration:underline}
  .fg{grid-template-columns:1fr}
 }
 
-/* Página de produtos */
+/* Barra de categorias, navegação e estrelas */
 .catbar{display:flex;align-items:stretch;overflow-x:auto;border-top:1px solid var(--beige);border-bottom:1px solid var(--beige)}
 .catbar a{display:flex;align-items:center;gap:10px;padding:14px clamp(14px,3vw,34px);font-weight:700;white-space:nowrap;border-left:1px solid var(--beige);transition:background .2s}
 .catbar a:first-child{border-left:0;padding-left:6px}
@@ -73,37 +73,38 @@ footer a:hover{color:var(--cream);text-decoration:underline}
 .crumbs{font-size:.85rem;color:var(--moss);margin:16px 0 4px}
 .crumbs a{text-decoration:underline;text-underline-offset:2px}
 .crumbs [aria-current]{color:var(--bark);font-weight:700}
-.titulo{font:700 clamp(1.8rem,3.6vw,2.4rem)/1.2 Lora,serif;margin:8px 0 28px}
-.shop{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:start;margin-bottom:72px}
-.filters{border-right:1px solid var(--beige);padding-right:24px;min-height:380px}
-.filters h2{font-size:1.15rem;font-weight:800;margin-bottom:16px}
-fieldset{border:0;padding:0;min-width:0;margin-bottom:22px}
-legend{font-weight:800;padding:0;margin-bottom:8px}
-.opt{display:flex;align-items:center;gap:10px;padding:4px 0;cursor:pointer}
-.opt input{width:18px;height:18px;margin:0;accent-color:var(--olive)}
-.clear{border:0;background:none;padding:0;font-weight:800;color:var(--olive);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.clear:hover{color:var(--moss)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px;list-style:none;padding:0}
-.card{display:flex;flex-direction:column;background:#fffdf8;border:1px solid var(--beige);border-radius:16px;overflow:hidden;transition:box-shadow .2s,transform .2s}
-.card:hover{box-shadow:0 10px 24px rgba(37,38,32,.12);transform:translateY(-2px)}
-.pic{background:#ECE5D4;aspect-ratio:4/3;display:grid;place-items:center;border-bottom:1px solid var(--beige)}
-.pic svg{width:86%;height:86%}
-.info{display:grid;gap:6px;padding:16px 18px 18px;flex:1;align-content:start}
-.nome{font-size:1.05rem;font-weight:800}
-.rate{display:flex;align-items:center;gap:10px;font-size:.78rem;font-style:italic;color:var(--moss)}
 .stars{--v:0;font-size:1.15rem;letter-spacing:2px;line-height:1;font-style:normal;background:linear-gradient(90deg,var(--olive) calc(var(--v)/5*100%),var(--beige) 0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.buy{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:8px}
-.preco{display:block;font-size:1.65rem;font-weight:800;line-height:1.1}
-.parc{display:block;font-size:.78rem;font-weight:600;color:var(--moss)}
-.add{flex:none;width:46px;height:46px;border:1.5px solid var(--olive);border-radius:50%;background:none;color:var(--olive);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
-.add:hover{background:var(--olive);color:var(--beige)}
-.add svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.vazio{padding:32px 0;color:var(--moss);font-weight:700}
-@media(max-width:800px){
- .shop{grid-template-columns:1fr;gap:20px}
- .filters{border-right:0;border-bottom:1px solid var(--beige);padding:0 0 12px;min-height:0}
- .opts{display:flex;flex-wrap:wrap;gap:2px 18px}
-}
-@media(prefers-reduced-motion:reduce){.card,.catbar a{transition:none}.card:hover{transform:none}}
-.resumo{margin:0 0 14px;font-size:.9rem;font-weight:700;color:var(--moss)}
-.pic img{width:100%;height:100%;object-fit:cover}
+
+/* Página do produto */
+.detalhe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start;margin:24px 0 80px}
+.foto{aspect-ratio:1;display:grid;place-items:center;overflow:hidden;background:#ECE5D4;border:1px solid var(--beige);border-radius:16px}
+.foto svg{width:86%;height:86%}
+.foto img{width:100%;height:100%;object-fit:cover}
+.dados{display:grid;gap:14px;align-content:start}
+.dados h1{font:600 clamp(1.4rem,2.6vw,2rem)/1.25 Lora,serif}
+.rate{display:flex;align-items:center;gap:10px;font-size:.85rem;font-style:italic;color:var(--moss)}
+.chamada{font-size:.85rem;color:var(--moss)}
+.descricao{font-size:1.05rem}
+.estoque{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;color:var(--olive)}
+.estoque svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.estoque.off{color:#9b3d2e}
+.precos{display:grid;gap:2px;margin-top:6px}
+.antigo{font-size:1rem;color:var(--moss);text-decoration:line-through}
+.preco{font-size:2rem;font-weight:800;line-height:1.1}
+.parc{font-size:.85rem;font-style:italic;color:var(--moss)}
+.compra{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:10px}
+.qtd{display:flex;align-items:center;height:52px;overflow:hidden;background:#fffdf8;border:1.5px solid var(--olive);border-radius:999px}
+.qtd:focus-within{box-shadow:0 0 0 3px var(--beige)}
+.qtd :focus-visible{outline-offset:-3px;box-shadow:none}
+.qtd button{width:46px;height:100%;border:0;background:none;font-size:1.3rem;color:var(--olive);cursor:pointer}
+.qtd button:hover:not(:disabled){background:var(--beige)}
+.qtd input{width:48px;height:100%;border:0;background:none;text-align:center;font:800 1.05rem Nunito,sans-serif;color:var(--bark);-moz-appearance:textfield}
+.qtd input::-webkit-inner-spin-button,.qtd input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.btn-add{flex:1 1 220px;height:52px;border:0;border-radius:999px;background:var(--olive);color:var(--cream);font:800 1.05rem Nunito,sans-serif;cursor:pointer;transition:background .2s}
+.btn-add:hover:not(:disabled){background:var(--bark)}
+.btn-add:disabled,.qtd button:disabled,.qtd input:disabled{opacity:.5;cursor:not-allowed}
+.aviso{min-height:1.4em;font-weight:700;color:var(--olive)}
+.vazio{padding:32px 0;font-weight:700;color:var(--moss)}
+.vazio a{color:var(--olive);text-decoration:underline}
+@media(max-width:800px){.detalhe{grid-template-columns:1fr}.foto{max-width:480px}}
+@media(prefers-reduced-motion:reduce){.catbar a,.btn-add{transition:none}}

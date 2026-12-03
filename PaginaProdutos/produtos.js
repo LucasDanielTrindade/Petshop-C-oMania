@@ -93,7 +93,7 @@
     if (estado.cat !== 'todos') ps.set('cat', estado.cat);
     if (estado.q) ps.set('q', estado.q);
     var qs = ps.toString();
-    try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '')); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '')); } catch (e) { }
   }
   function atualizar() { render(); atualizarURL(); }
 
@@ -127,7 +127,7 @@
     .then(function (dados) {
       produtos = dados.map(function (p) {
         p._busca = norm([p.nome, p.descricao, ROTULOS[p.classe] || p.classe,
-          (p.pets || []).map(function (x) { return PUBLICO[x] || x; }).join(' ')].join(' '));
+        (p.pets || []).map(function (x) { return PUBLICO[x] || x; }).join(' ')].join(' '));
         return p;
       });
       render();
