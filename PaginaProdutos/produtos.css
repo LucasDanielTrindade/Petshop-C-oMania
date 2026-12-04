@@ -111,3 +111,8 @@ legend{font-weight:800;padding:0;margin-bottom:8px}
 .nome a:hover{text-decoration:underline}
 .nome a::after{content:"";position:absolute;inset:0}
 .add{position:relative;z-index:1}
+.add.ok{background:var(--olive);color:var(--beige)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:20;max-width:min(92vw,460px);padding:12px 20px;background:var(--bark);color:var(--cream);border-radius:16px;font-size:.95rem;font-weight:700;text-align:center;box-shadow:0 10px 24px rgba(37,38,32,.3);opacity:0;pointer-events:none;translate:-50% 20px;transition:opacity .25s,translate .25s}
+.toast.on{opacity:1;pointer-events:auto;translate:-50% 0}
+.toast a{margin-left:6px;color:var(--beige);text-decoration:underline;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}

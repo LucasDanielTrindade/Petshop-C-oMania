@@ -87,7 +87,7 @@
     });
   }
 
-  fetch('produtos.json', { cache: 'no-cache' })
+  fetch('../Dados/produtos.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (lista) {
       var p = lista.filter(function (x) { return x.id === id; })[0];

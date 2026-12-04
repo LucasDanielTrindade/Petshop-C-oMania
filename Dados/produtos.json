@@ -1,20 +1,6 @@
 [
   {
     "id": 1,
-    "nome": "Ração premium",
-    "preco": 99.99,
-    "descricao": "Ração nutritiva e saborosa, desenvolvida para oferecer saúde, energia e bem-estar em cada refeição.",
-    "classe": "racoes",
-    "pets": [
-      "cachorro",
-      "gato"
-    ],
-    "nota": 4.3,
-    "avaliacoes": 29,
-    "imagem": "racao"
-  },
-  {
-    "id": 2,
     "nome": "Bola Cravo",
     "preco": 6.99,
     "descricao": "Bola resistente com cravos para brincar, morder e se divertir sem parar.",
@@ -24,10 +10,11 @@
     ],
     "nota": 4.5,
     "avaliacoes": 35,
-    "imagem": "bola"
+    "imagem": "https://m.media-amazon.com/images/I/51hAZek4r-L._AC_UF1000,1000_QL80_.jpg",
+    "estoque": 48
   },
   {
-    "id": 3,
+    "id": 2,
     "nome": "Cama Spike",
     "preco": 129.99,
     "descricao": "Cama macia e aconchegante, com borda alta para o descanso do seu pet.",
@@ -38,23 +25,26 @@
     ],
     "nota": 5.0,
     "avaliacoes": 22,
-    "imagem": "cama"
+    "imagem": "https://d25qvdyh5ydvzo.cloudfront.net/looqe6lwszc44bl3ctpp7xrocxpc",
+    "estoque": 15
   },
   {
-    "id": 4,
+    "id": 3,
     "nome": "Ração Selections For Pet para Cães Adultos Médios/Grandes Sabor Carne e Frango",
     "preco": 124.99,
-    "descricao": "Ração completa para cães adultos de porte médio e grande, com sabor carne e frango.",
+    "descricao": "Ração nutritiva e saborosa, desenvolvida para oferecer saúde, energia e bem-estar ao seu pet em cada refeição!",
     "classe": "racoes",
     "pets": [
       "cachorro"
     ],
     "nota": 4.9,
     "avaliacoes": 67,
-    "imagem": "racao"
+    "imagem": "https://images.petz.com.br/fotos/10001305000150_1759349208453.jpg",  
+    "estoque": 32,
+    "preco_antigo": 149.99
   },
   {
-    "id": 5,
+    "id": 4,
     "nome": "Ração para Gatos Castrados Sabor Salmão",
     "preco": 89.9,
     "descricao": "Ração balanceada para gatos castrados, com salmão e controle de peso.",
@@ -64,10 +54,11 @@
     ],
     "nota": 4.6,
     "avaliacoes": 41,
-    "imagem": "racao"
+    "imagem": "https://cobasi.vteximg.com.br/arquivos/ids/1106787/GOLDEN-GATOS-CASTR-SALMAO-101-KG.jpg?v=639159186059400000",
+    "estoque": 20
   },
   {
-    "id": 6,
+    "id": 5,
     "nome": "Petisco Bifinho de Carne",
     "preco": 14.9,
     "descricao": "Bifinhos macios de carne, ótimos para treinar e premiar o seu cachorro.",
@@ -77,10 +68,11 @@
     ],
     "nota": 4.4,
     "avaliacoes": 58,
-    "imagem": "petisco"
+    "imagem": "https://agrosolo.fbitsstatic.net/img/p/petisco-doguitos-purina-para-caes-sabor-bifinho-de-carne-65g-78235/270688-1.jpg?w=1000&h=1000&v=202606121101",
+    "estoque": 60
   },
   {
-    "id": 7,
+    "id": 6,
     "nome": "Petisco Cremoso para Gatos",
     "preco": 9.9,
     "descricao": "Petisco cremoso em sachê, irresistível para gatos de todas as idades.",
@@ -90,10 +82,11 @@
     ],
     "nota": 4.8,
     "avaliacoes": 73,
-    "imagem": "petisco"
+    "imagem": "https://www.petlove.com.br/images/products/285399/product/31027538607.jpg?1771132771",
+    "estoque": 45
   },
   {
-    "id": 8,
+    "id": 7,
     "nome": "Ratinho de Pelúcia com Catnip",
     "preco": 12.9,
     "descricao": "Ratinho de pelúcia recheado com catnip para estimular a brincadeira.",
@@ -103,10 +96,11 @@
     ],
     "nota": 4.7,
     "avaliacoes": 31,
-    "imagem": "pelucia"
+    "imagem": "https://popularpet.com.br/wp-content/uploads/2025/08/34244.jpg",
+    "estoque": 18
   },
   {
-    "id": 9,
+    "id": 8,
     "nome": "Corda Mordedor Trançada",
     "preco": 18.9,
     "descricao": "Corda trançada resistente, ideal para morder, puxar e cuidar dos dentes.",
@@ -116,10 +110,11 @@
     ],
     "nota": 4.5,
     "avaliacoes": 26,
-    "imagem": "corda"
+    "imagem": "https://cdn.awsli.com.br/600x450/1012/1012421/produto/264052417/quatro-nohs-gigante-bd6jw3xsyd.jpg",
+    "estoque": 40
   },
   {
-    "id": 10,
+    "id": 9,
     "nome": "Shampoo Neutro Pet 500 ml",
     "preco": 24.9,
     "descricao": "Shampoo neutro com fórmula suave para cães e gatos, deixa o pelo macio e cheiroso.",
@@ -130,10 +125,11 @@
     ],
     "nota": 4.6,
     "avaliacoes": 88,
-    "imagem": "shampoo"
+    "imagem": "https://www.petlove.com.br/images/products/408145/product/7899973929011_0003_7899973929011_1.png?1790195379",
+    "estoque": 36
   },
   {
-    "id": 11,
+    "id": 10,
     "nome": "Escova Removedora de Pelos",
     "preco": 29.9,
     "descricao": "Escova com cerdas macias que remove pelos soltos e massageia a pele do pet.",
@@ -144,10 +140,11 @@
     ],
     "nota": 4.3,
     "avaliacoes": 19,
-    "imagem": "escova"
+    "imagem": "https://m.media-amazon.com/images/I/51wr6ot+LIL.jpg",
+    "estoque": 22
   },
   {
-    "id": 12,
+    "id": 11,
     "nome": "Coleira Ajustável Preta",
     "preco": 39.9,
     "descricao": "Coleira ajustável e confortável, com fecho resistente e argola para identificação.",
@@ -157,10 +154,11 @@
     ],
     "nota": 4.7,
     "avaliacoes": 44,
-    "imagem": "coleira"
+    "imagem": "https://www.petelegante.com.br/media/catalog/product/cache/c7324ab12751d83f0d1eb575fc175080/c/o/coleira-para-cachorro-grande-com-nome-e-telefone-nylon-e-courino-macio-preto.jpg",
+    "estoque": 30
   },
   {
-    "id": 13,
+    "id": 12,
     "nome": "Peitoral Confort para Gatos",
     "preco": 49.9,
     "descricao": "Peitoral leve e seguro para passeios com gatos, com ajuste fácil.",
@@ -170,10 +168,11 @@
     ],
     "nota": 4.5,
     "avaliacoes": 17,
-    "imagem": "coleira"
+    "imagem": "https://images.petz.com.br/fotos/1621257695082.jpg",
+    "estoque": 12
   },
   {
-    "id": 14,
+    "id": 13,
     "nome": "Arranhador Torre de Sisal",
     "preco": 159.9,
     "descricao": "Torre arranhador revestida de sisal, com plataforma para o gato descansar.",
@@ -183,6 +182,7 @@
     ],
     "nota": 4.9,
     "avaliacoes": 36,
-    "imagem": "arranhador"
+    "imagem": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDGZUXW7AgDeMhxNiT04hOiDEBZPAVLla0QYCj1x_5zQ&s=10",
+    "estoque": 9
   }
 ]
