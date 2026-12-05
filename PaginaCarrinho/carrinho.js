@@ -54,7 +54,7 @@
       var max = maximo(x.p), q = Math.min(x.qtd, max);
       if (q !== x.qtd) C.definir(x.p.id, q);
       subtotal += x.p.preco * q; n += q;
-      var url = 'produto.html?id=' + encodeURIComponent(x.p.id);
+      var url = '../PaginaProduto/produto.html?id=' + encodeURIComponent(x.p.id);
       return '<li class="item" data-id="' + x.p.id + '">' +
         '<a class="thumb" href="' + url + '" tabindex="-1" aria-hidden="true">' + imagem(x.p) + '</a>' +
         '<div class="det"><a class="nome-item" href="' + url + '">' + esc(x.p.nome) + '</a>' +
@@ -83,7 +83,7 @@
       '<div class="lin"><dt>Subtotal (' + n + (n === 1 ? ' item' : ' itens') + ')</dt><dd>' + moeda.format(subtotal) + '</dd></div>' +
       '<div class="lin"><dt>' + ICONES.caminhao + 'Frete</dt><dd>' + freteHtml + '</dd></div></dl>' + cepHtml +
       '<p class="total"><span>TOTAL</span><strong>' + moeda.format(total) + '</strong></p>' +
-      '<a class="cb pri" href="finalizar.html">' + ICONES.carrinho + 'Continuar</a>' +
+      '<a class="cb pri" href="../PaginaFinalizar/finalizar.html">' + ICONES.carrinho + 'Continuar</a>' +
       '<button class="cb sec" type="button" data-acao="cancelar">' + ICONES.x + 'Cancelar</button></aside></div>';
 
     if (calculando) { var c = raiz.querySelector('#cep'); if (c) c.focus(); }
