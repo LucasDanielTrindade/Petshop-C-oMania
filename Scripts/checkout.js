@@ -10,11 +10,17 @@
   var moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
   function $(id) { return document.getElementById(id); }
+  function esc(t) {
+    return String(t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtData(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
   function ler(ch, padrao) {
     try { var v = JSON.parse(localStorage.getItem(ch)); return v == null ? padrao : v; } catch (e) { return padrao; }
   }
-  function gravar(ch, v) { try { localStorage.setItem(ch, JSON.stringify(v)); } catch (e) {} }
-  function apagar(ch) { try { localStorage.removeItem(ch); } catch (e) {} }
+  function gravar(ch, v) { try { localStorage.setItem(ch, JSON.stringify(v)); } catch (e) { } }
+  function apagar(ch) { try { localStorage.removeItem(ch); } catch (e) { } }
   function digitos(v) { return String(v || '').replace(/\D/g, ''); }
   function fmtCep(v) { var d = digitos(v).slice(0, 8); return d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d; }
   function fmtTel(v) {
@@ -32,12 +38,19 @@
       $('numero').textContent = 'Pedido nº ' + ultimo.numero;
       $('numero').hidden = false;
     }
+    if (ultimo && ultimo.tipo === 'servico' && $('detalhe')) {
+      $('detalhe').textContent = ultimo.servico.nome + ' para ' + ultimo.agendamento.pet + ' em ' + fmtData(ultimo.agendamento.data) + '.';
+      $('detalhe').hidden = false;
+    }
     return;
   }
 
   // ---------- Páginas 7 a 9 ----------
   var pedido = ler(CH.pedido, {});
-  var frete = ler(CH.frete, null);
+  // Pedido de serviço (vindo do agendamento): sem frete e sem itens do carrinho.
+  var servico = pedido.tipo === 'servico' ? pedido.servico : null;
+  if (etapa === 'dados' && servico) { pedido = {}; servico = null; }   // novo pedido de produtos
+  var frete = servico ? null : ler(CH.frete, null);
   if (frete && !(frete.valor > 0)) frete = null;
   var itens = [];
 
@@ -60,11 +73,13 @@
     var botao = etapa === 'resumo'
       ? '<button class="cb pri" type="button" data-acao="finalizar">' + ICONE_CARRINHO + 'Finalizar compra</button>'
       : '<button class="cb pri" type="submit" form="formDados">' + ICONE_CARRINHO + 'Continuar</button>';
-    el.innerHTML =
-      '<h2 id="res-t">Resumo do pedido</h2><dl>' +
-      '<div class="lin"><dt>Subtotal (' + t.n + (t.n === 1 ? ' item' : ' itens') + ')</dt><dd>' + moeda.format(t.subtotal) + '</dd></div>' +
+    var linhas = servico
+      ? '<div class="lin"><dt>' + esc(servico.nome) + '<span class="prazo">A partir de</span></dt><dd>' + moeda.format(t.subtotal) + '</dd></div>'
+      : '<div class="lin"><dt>Subtotal (' + t.n + (t.n === 1 ? ' item' : ' itens') + ')</dt><dd>' + moeda.format(t.subtotal) + '</dd></div>' +
       '<div class="lin"><dt>' + ICONE_CAMINHAO + 'Frete</dt><dd>' +
-      (frete ? moeda.format(frete.valor) : '<button class="lnk" type="button" data-acao="calcular">Calcular</button>') + '</dd></div></dl>' +
+      (frete ? moeda.format(frete.valor) : '<button class="lnk" type="button" data-acao="calcular">Calcular</button>') + '</dd></div>';
+    el.innerHTML =
+      '<h2 id="res-t">Resumo do pedido</h2><dl>' + linhas + '</dl>' +
       '<p class="total"><span>TOTAL</span><strong>' + moeda.format(t.total) + '</strong>' +
       (parcelas ? '<em class="parcelas">Em até 3x sem juros no cartão</em>' : '') + '</p>' +
       botao + '<button class="cb sec" type="button" data-acao="cancelar">' + ICONE_X + 'Cancelar</button>';
@@ -78,16 +93,26 @@
 
   function finalizar(btn) {
     btn.disabled = true;
-    var t = totais(), d = pedido.dados, e = pedido.endereco;
-    gravar(CH.ultimo, {
+    var t = totais();
+    var registro = {
       numero: 'CM-' + String(Date.now()).slice(-7),
       data: new Date().toISOString(),
-      itens: itens.map(function (i) { return { id: i.p.id, nome: i.p.nome, qtd: i.qtd, preco: i.p.preco }; }),
-      subtotal: t.subtotal, frete: frete ? frete.valor : 0, total: t.total,
-      pagamento: pedido.pagamento, dados: d, endereco: e
-    });
-    C.limpar(); apagar(CH.pedido); apagar(CH.frete);
-    location.href = 'pedido-concluido.html';
+      total: t.total, pagamento: pedido.pagamento, dados: pedido.dados
+    };
+    if (servico) {
+      registro.tipo = 'servico';
+      registro.servico = servico;
+      registro.agendamento = pedido.agendamento;
+    } else {
+      registro.itens = itens.map(function (i) { return { id: i.p.id, nome: i.p.nome, qtd: i.qtd, preco: i.p.preco }; });
+      registro.subtotal = t.subtotal;
+      registro.frete = frete ? frete.valor : 0;
+      registro.endereco = pedido.endereco;
+    }
+    gravar(CH.ultimo, registro);
+    if (!servico) { C.limpar(); apagar(CH.frete); }   // o carrinho só é esvaziado em pedido de produtos
+    apagar(CH.pedido);
+    location.href = '../PaginaPedidoConcluido/pedido-concluido.html';
   }
 
   var resumoEl = $('resumo');
@@ -98,9 +123,8 @@
       var acao = b.dataset.acao;
       if (acao === 'calcular') { var c = $('cep'); if (c) c.focus(); }
       else if (acao === 'cancelar') {
-        if (window.confirm('Cancelar a finalização do pedido? Os itens continuam no carrinho.')) {
-          apagar(CH.pedido); location.href = '../PaginaCarrinho/carrinho.html';
-        }
+        var msg = servico ? 'Cancelar o agendamento?' : 'Cancelar a finalização do pedido? Os itens continuam no carrinho.';
+        if (window.confirm(msg)) { apagar(CH.pedido); location.href = servico ? '../PaginaServicos/servicos.html' : '../PaginaCarrinho/carrinho.html'; }
       } else if (acao === 'finalizar') finalizar(b);
     });
   }
@@ -149,30 +173,57 @@
   function iniciarResumo() {
     var d = pedido.dados, e = pedido.endereco;
     $('r-nome').value = d.nome;
-    $('r-cep').value = e.cep;
     $('r-tel').value = d.telefone;
-    $('r-end').value = e.rua + ', ' + e.numero + ' - ' + e.bairro + ', ' + e.cidade + '/' + e.estado;
     $('r-pag').value = PAGAMENTOS[pedido.pagamento] || '';
+    if (servico) {
+      $('r-cep').closest('.campo').hidden = true;
+      $('r-end').closest('.campo').hidden = true;
+      ['r-serv', 'r-pet', 'r-data'].forEach(function (id) { $(id).closest('.campo').hidden = false; });
+      $('r-serv').value = servico.nome;
+      $('r-pet').value = pedido.agendamento.pet;
+      $('r-data').value = fmtData(pedido.agendamento.data);
+      return;
+    }
+    $('r-cep').value = e.cep;
+    $('r-end').value = e.rua + ', ' + e.numero + ' - ' + e.bairro + ', ' + e.cidade + '/' + e.estado;
     if (!frete) definirFrete(digitos(e.cep));
   }
 
+  // Em pedido de serviço, os links de navegação voltam para o agendamento.
+  function ajustarServico() {
+    var url = '../PaginaAgendamento/agendamento.html?servico=' + encodeURIComponent(servico.id);
+    var cr = $('crumbs');
+    if (cr) cr.innerHTML = '<a href="../PaginaPrincipal/index.html">Início</a> &gt; <a href="../PaginaServicos/servicos.html">Serviços</a> &gt; <a href="' + url + '">Agendamento</a> &gt; <span aria-current="page">Pagamento</span>';
+    var v = $('voltar');
+    if (v) { v.href = url; v.textContent = '< Voltar para o agendamento'; }
+    [].slice.call(document.querySelectorAll('.etapas a[href="../PaginaFinalizar/finalizar.html"]')).forEach(function (a) { a.href = url; });
+  }
+
   function iniciar() {
-    if (etapa !== 'dados' && !(pedido.dados && pedido.endereco)) return location.replace('finalizar.html');
-    if (etapa === 'resumo' && !pedido.pagamento) return location.replace('pagamento.html');
+    var completo = pedido.dados && (servico ? pedido.agendamento : pedido.endereco);
+    if (etapa !== 'dados' && !completo) return location.replace(servico ? '../PaginaServicos/servicos.html' : '../PaginaFinalizar/finalizar.html');
+    if (etapa === 'resumo' && !pedido.pagamento) return location.replace('../PaginaPagamento/pagamento.html');
+    if (servico) ajustarServico();
     if (etapa === 'dados') iniciarDados();
     else if (etapa === 'pagamento') iniciarPagamento();
     else iniciarResumo();
     renderResumo();
   }
 
-  fetch('../Dados/produtos.json', { cache: 'no-cache' })
+  if (servico) {
+    itens = [{ p: servico, qtd: 1 }];
+    iniciar();
+    return;
+  }
+
+  fetch('produtos.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (produtos) {
       itens = C.ler().map(function (i) {
         var p = produtos.filter(function (x) { return String(x.id) === String(i.id); })[0];
         return { p: p, qtd: i.qtd };
       }).filter(function (x) { return x.p; });
-      if (!itens.length) return location.replace('carrinho.html');
+      if (!itens.length) return location.replace('../PaginaCarrinho/carrinho.html');
       iniciar();
     })
     .catch(function () {
