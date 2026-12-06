@@ -49,7 +49,10 @@
   var pedido = ler(CH.pedido, {});
   // Pedido de serviço (vindo do agendamento): sem frete e sem itens do carrinho.
   var servico = pedido.tipo === 'servico' ? pedido.servico : null;
-  if (etapa === 'dados' && servico) { pedido = {}; servico = null; }   // novo pedido de produtos
+  if (etapa === 'dados' && servico) {
+    if (!C.ler().length) return location.replace('../PaginaAgendamento/agendamento.html?servico=' + encodeURIComponent(servico.id));
+    pedido = {}; servico = null;   // há itens no carrinho: começa um pedido de produtos
+  }
   var frete = servico ? null : ler(CH.frete, null);
   if (frete && !(frete.valor > 0)) frete = null;
   var itens = [];
@@ -184,6 +187,7 @@
       $('r-data').value = fmtData(pedido.agendamento.data);
       return;
     }
+    if (!e.rua) return location.replace('../PaginaFinalizar/finalizar.html');
     $('r-cep').value = e.cep;
     $('r-end').value = e.rua + ', ' + e.numero + ' - ' + e.bairro + ', ' + e.cidade + '/' + e.estado;
     if (!frete) definirFrete(digitos(e.cep));
@@ -193,7 +197,7 @@
   function ajustarServico() {
     var url = '../PaginaAgendamento/agendamento.html?servico=' + encodeURIComponent(servico.id);
     var cr = $('crumbs');
-    if (cr) cr.innerHTML = '<a href="../PaginaPrincipal/index.html">Início</a> &gt; <a href="../PaginaServicos/servicos.html">Serviços</a> &gt; <a href="' + url + '">Agendamento</a> &gt; <span aria-current="page">Pagamento</span>';
+    if (cr) cr.innerHTML = '<a href="../PaginaPrincipal/index.html">Início</a> &gt; <a href="../PaginaServicos/servicos.html">Serviços</a> &gt; <a href="' + url + '">Agendamento</a> &gt; ' + (etapa === 'resumo' ? '<a href="../PaginaPagamento/pagamento.html">Pagamento</a> &gt; <span aria-current="page">Resumo</span>' : '<span aria-current="page">Pagamento</span>');
     var v = $('voltar');
     if (v) { v.href = url; v.textContent = '< Voltar para o agendamento'; }
     [].slice.call(document.querySelectorAll('.etapas a[href="../PaginaFinalizar/finalizar.html"]')).forEach(function (a) { a.href = url; });
@@ -202,6 +206,7 @@
   function iniciar() {
     var completo = pedido.dados && (servico ? pedido.agendamento : pedido.endereco);
     if (etapa !== 'dados' && !completo) return location.replace(servico ? '../PaginaServicos/servicos.html' : '../PaginaFinalizar/finalizar.html');
+    if (etapa !== 'dados' && !servico && !C.ler().length) return location.replace('../PaginaCarrinho/carrinho.html');
     if (etapa === 'resumo' && !pedido.pagamento) return location.replace('../PaginaPagamento/pagamento.html');
     if (servico) ajustarServico();
     if (etapa === 'dados') iniciarDados();
@@ -216,7 +221,7 @@
     return;
   }
 
-  fetch('produtos.json', { cache: 'no-cache' })
+  fetch('../Dados/produtos.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (produtos) {
       itens = C.ler().map(function (i) {
