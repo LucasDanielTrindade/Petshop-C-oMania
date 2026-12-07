@@ -1,70 +1,79 @@
-(function () {
-  'use strict';
+// Página de agendamento: guarda os dados do horário e segue para o pagamento.
 
-  // Serviços e valores iniciais (os mesmos da página de serviços).
-  var SERVICOS = {
+import { CHAVES, lerDoNavegador, salvarNoNavegador } from './storage.js';
+import { ROTAS } from './rotas.js';
+import { formatarTelefone, obterDataDeHoje, ehDomingo } from './utils.js';
+
+// Serviços e valores iniciais (os mesmos da página de serviços)
+const SERVICOS = {
     'banho-completo': { nome: 'Banho completo', preco: 59.9 },
     'banho-e-tosa': { nome: 'Banho e tosa', preco: 89.9 },
     'cuidados-especiais': { nome: 'Cuidados especiais', preco: 29.9 }
-  };
-  var CH_PEDIDO = 'caomania_pedido';   // rascunho lido pelas páginas de pagamento e resumo
+};
 
-  function $(id) { return document.getElementById(id); }
-  function tem(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
-  function pad(n) { return String(n).padStart(2, '0'); }
-  function fmtTel(v) {
-    var d = String(v || '').replace(/\D/g, '').slice(0, 11);
-    if (d.length > 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
-    if (d.length > 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
-    if (d.length > 2) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
-    return d;
-  }
+const formulario = document.querySelector('#formAg');
+const campoNome = document.querySelector('#nome');
+const campoTelefone = document.querySelector('#telefone');
+const campoPet = document.querySelector('#pet');
+const campoServico = document.querySelector('#servico');
+const campoData = document.querySelector('#data');
+const mensagemErro = document.querySelector('#erroAg');
 
-  var form = $('formAg'), sel = $('servico'), data = $('data'), tel = $('telefone'), erro = $('erroAg');
+const temServico = (id) => Object.keys(SERVICOS).includes(id);
 
-  sel.innerHTML = '<option value="" disabled selected>Escolha o serviço</option>' +
-    Object.keys(SERVICOS).map(function (k) { return '<option value="' + k + '">' + SERVICOS[k].nome + '</option>'; }).join('');
+// Lista de serviços no campo de escolha
+const opcoes = Object.keys(SERVICOS)
+    .map((id) => `<option value="${id}">${SERVICOS[id].nome}</option>`)
+    .join('');
+campoServico.innerHTML = `<option value="" disabled selected>Escolha o serviço</option>${opcoes}`;
 
-  // Se voltou da etapa de pagamento, recupera o que já foi preenchido.
-  var rascunho = null;
-  try { rascunho = JSON.parse(localStorage.getItem(CH_PEDIDO)); } catch (e) { }
-  if (rascunho && rascunho.tipo === 'servico' && rascunho.servico && tem(SERVICOS, rascunho.servico.id)) {
-    $('nome').value = rascunho.dados.nome || '';
-    tel.value = rascunho.dados.telefone || '';
-    $('pet').value = rascunho.agendamento.pet || '';
-    data.value = rascunho.agendamento.data || '';
-    sel.value = rascunho.servico.id;
-  }
-  var escolhido = new URLSearchParams(location.search).get('servico');
-  if (escolhido && tem(SERVICOS, escolhido)) sel.value = escolhido;
+// Se a pessoa voltou da etapa de pagamento, recupera o que já tinha preenchido
+const rascunho = lerDoNavegador(CHAVES.pedido, null);
 
-  // Data: de hoje em diante e nunca aos domingos (horário: seg. a sex. e sábados).
-  var hoje = new Date();
-  data.min = hoje.getFullYear() + '-' + pad(hoje.getMonth() + 1) + '-' + pad(hoje.getDate());
-  function checarData() {
-    var domingo = data.value && new Date(data.value + 'T12:00:00').getDay() === 0;
-    data.setCustomValidity(domingo ? 'Não atendemos aos domingos. Escolha outro dia.' : '');
-  }
-  data.addEventListener('input', checarData);
-  data.addEventListener('change', checarData);
-  checarData();
+if (rascunho && rascunho.tipo === 'servico' && rascunho.servico && temServico(rascunho.servico.id)) {
+    campoNome.value = rascunho.dados.nome || '';
+    campoTelefone.value = rascunho.dados.telefone || '';
+    campoPet.value = rascunho.agendamento.pet || '';
+    campoData.value = rascunho.agendamento.data || '';
+    campoServico.value = rascunho.servico.id;
+}
 
-  tel.addEventListener('input', function () { tel.value = fmtTel(tel.value); });
+// O serviço escolhido na página de serviços (?servico=banho-e-tosa) tem prioridade
+const servicoDaURL = new URLSearchParams(location.search).get('servico');
+if (temServico(servicoDaURL)) campoServico.value = servicoDaURL;
 
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var s = SERVICOS[sel.value];
-    try {
-      localStorage.setItem(CH_PEDIDO, JSON.stringify({
+// A data não pode ser do passado nem domingo (a loja não abre)
+campoData.min = obterDataDeHoje();
+
+const validarData = () => {
+    const domingo = campoData.value !== '' && ehDomingo(campoData.value);
+    campoData.setCustomValidity(domingo ? 'Não atendemos aos domingos. Escolha outro dia.' : '');
+};
+
+campoData.addEventListener('input', validarData);
+campoData.addEventListener('change', validarData);
+validarData();
+
+campoTelefone.addEventListener('input', () => {
+    campoTelefone.value = formatarTelefone(campoTelefone.value);
+});
+
+formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+
+    const id = campoServico.value;
+    const servico = SERVICOS[id];
+
+    const pedido = {
         tipo: 'servico',
-        servico: { id: sel.value, nome: s.nome, preco: s.preco },
-        dados: { nome: $('nome').value.trim(), telefone: tel.value },
-        agendamento: { pet: $('pet').value.trim(), data: data.value }
-      }));
-    } catch (e) {
-      erro.textContent = 'Não foi possível salvar o agendamento neste navegador.';
-      return;
+        servico: { id, nome: servico.nome, preco: servico.preco },
+        dados: { nome: campoNome.value.trim(), telefone: campoTelefone.value },
+        agendamento: { pet: campoPet.value.trim(), data: campoData.value }
+    };
+
+    if (salvarNoNavegador(CHAVES.pedido, pedido)) {
+        location.href = ROTAS.pagamento;
+    } else {
+        mensagemErro.textContent = 'Não foi possível salvar o agendamento neste navegador.';
     }
-    location.href = '../PaginaPagamento/pagamento.html';
-  });
-})();
+});

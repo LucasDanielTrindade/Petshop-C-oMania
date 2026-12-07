@@ -74,7 +74,7 @@
         </div>
 
         <main class="wrap">
-            <nav class="crumbs" aria-label="Você está em"><a href="../PaginaPrincipal/index.html">Início</a> &gt; <a
+            <nav class="crumbs" id="crumbs" aria-label="Você está em"><a href="../PaginaPrincipal/index.html">Início</a> &gt; <a
                     href="../PaginaCarrinho/carrinho.html">Carrinho</a> &gt; <span aria-current="page">Finalizar pedido</span></nav>
             <div class="cabeca">
                 <h1>Finalizar pedido</h1>
@@ -98,7 +98,7 @@
                 </section>
                 <div class="acoes-pag">
                     <button class="cb pri" type="submit">Continuar &gt;</button>
-                    <a class="lnk" href="../PaginaCarrinho/carrinho.html">&lt; Voltar para o carrinho</a>
+                    <a class="lnk" id="voltar" href="../PaginaCarrinho/carrinho.html">&lt; Voltar para o carrinho</a>
                 </div>
             </form>
         </main>
@@ -150,8 +150,7 @@
             </div>
         </footer>
 
-        <script src="../Scripts/cart.js"></script>
-        <script src="../Scripts/checkout.js"></script>
+        <script type="module" src="../Scripts/checkout.js"></script>
     </body>
 
 </html>
