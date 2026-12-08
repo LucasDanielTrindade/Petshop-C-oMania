@@ -72,8 +72,10 @@
     </header>
 
     <main class="wrap">
-        <nav class="crumbs" aria-label="Você está em"><a href="../PaginaPrincipal/index.html">Início</a> &gt; <a
-                href="../PaginaServicos/servicos.html">Serviços</a> &gt; <span aria-current="page">Agendamento</span>
+        <nav class="crumbs" aria-label="Você está em">
+            <a href="../PaginaPrincipal/index.html">Início</a> &gt;
+            <a href="../PaginaServicos/servicos.html">Serviços</a> &gt;
+            <span aria-current="page">Agendamento</span>
         </nav>
         <section class="ag">
             <div class="ag-card">
@@ -84,7 +86,7 @@
                             type="text" required autocomplete="name" placeholder="Seu nome"></div>
                     <div class="campo"><label for="telefone">Telefone</label><input id="telefone" name="telefone"
                             type="tel" required autocomplete="tel-national" inputmode="tel" maxlength="15"
-                            pattern="\(\d{{2}}\) \d{{4,5}}-\d{{4}}" title="Use o formato (99) 99999-9999"
+                            pattern="\(\d{2}\) \d{4,5}-\d{4}" title="Use o formato (99) 99999-9999"
                             placeholder="(99) 99999-9999"></div>
                     <div class="campo"><label for="pet">Nome do pet</label><input id="pet" name="pet" type="text"
                             required placeholder="Nome do seu pet"></div>
@@ -110,7 +112,7 @@
                     <li><a href="../PaginaProdutos/produtos.html?pet=cachorro">Para cachorros</a></li>
                 </ul>
             </div>
-            div class="ct">
+            <div class="ct">
             <h2>Contato</h2>
             <ul>
                 <li><a href="tel:+5599999999999"><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -145,8 +147,8 @@
         </div>
         </div>
     </footer>
-
-    <script type="module" src="../Scripts/agendamento.js"></script>
+    <script src="../Scripts/cart.js"></script>
+    <script src="../Scripts/agendamento.js"></script>
 </body>
 
 </html>

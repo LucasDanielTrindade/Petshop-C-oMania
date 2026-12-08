@@ -8,14 +8,17 @@
     --r: 16px
 }
 
-* {
+
+{
     box-sizing: border-box;
     margin: 0
 }
 
+
 html {
     scroll-behavior: smooth
 }
+
 
 body {
     font: 400 1rem/1.6 Nunito, system-ui, sans-serif;
@@ -23,25 +26,30 @@ body {
     background: var(--cream)
 }
 
+
 a {
     color: inherit;
     text-decoration: none
 }
 
+
 button {
     font: inherit
 }
+
 
 :focus-visible {
     outline: 3px solid var(--bark);
     box-shadow: 0 0 0 6px var(--cream)
 }
 
+
 .wrap {
     max-width: 1200px;
     margin: auto;
     padding: 0 clamp(16px, 4vw, 40px)
 }
+
 
 .sr {
     position: absolute;
@@ -52,9 +60,11 @@ button {
     white-space: nowrap
 }
 
+
 .paw {
     fill: currentColor
 }
+
 
 /* Cabeçalho */
 .top {
@@ -65,6 +75,7 @@ button {
     padding-block: 18px
 }
 
+
 .logo {
     display: flex;
     align-items: center;
@@ -72,11 +83,13 @@ button {
     min-width: 0
 }
 
+
 .logo .paw {
     width: 56px;
     height: 56px;
     flex: none
 }
+
 
 .lt {
     display: flex;
@@ -85,9 +98,11 @@ button {
     line-height: 1
 }
 
+
 .script {
     font: 2.6rem Parisienne, cursive
 }
+
 
 .serif {
     font: 1.3rem Lora, serif;
@@ -96,6 +111,7 @@ button {
     padding-left: 2rem
 }
 
+
 .mid {
     display: flex;
     flex-direction: column;
@@ -103,6 +119,7 @@ button {
     gap: 14px;
     min-width: 0
 }
+
 
 .search {
     display: flex;
@@ -115,9 +132,11 @@ button {
     background: #fffdf8
 }
 
+
 .search:focus-within {
     box-shadow: 0 0 0 3px var(--beige)
 }
+
 
 .search input {
     flex: 1;
@@ -129,13 +148,16 @@ button {
     outline: 0
 }
 
+
 .search input:focus-visible {
     box-shadow: none
 }
 
+
 .search input::placeholder {
     color: var(--moss)
 }
+
 
 .search button {
     border: 0;
@@ -147,6 +169,7 @@ button {
     padding: 0 2px
 }
 
+
 .search svg,
 .ic svg {
     fill: none;
@@ -156,17 +179,20 @@ button {
     stroke-linejoin: round
 }
 
+
 .search svg {
     width: 20px;
     height: 20px;
     flex: none
 }
 
+
 .actions {
     display: flex;
     align-items: flex-start;
     gap: 14px
 }
+
 
 .ic {
     width: 52px;
@@ -178,15 +204,18 @@ button {
     transition: background .2s, color .2s
 }
 
+
 .ic:hover {
     background: var(--olive);
     color: var(--beige)
 }
 
+
 .ic svg {
     width: 26px;
     height: 26px
 }
+
 
 .user {
     display: flex;
@@ -198,10 +227,15 @@ button {
     gap: 2px
 }
 
+
 .user svg {
     width: 48px;
     height: 48px
 }
+
+
+
+
 
 
 
@@ -213,10 +247,12 @@ footer {
     padding: 48px 0
 }
 
+
 footer :focus-visible {
     outline-color: var(--beige);
     box-shadow: 0 0 0 6px var(--bark)
 }
+
 
 .fg {
     display: grid;
@@ -225,11 +261,13 @@ footer :focus-visible {
     text-align: center
 }
 
+
 footer h2 {
     font: 600 1.35rem Lora, serif;
     margin-bottom: 14px;
     color: var(--cream)
 }
+
 
 footer ul {
     list-style: none;
@@ -239,16 +277,19 @@ footer ul {
     justify-items: center
 }
 
+
 footer a:hover {
     color: var(--cream);
     text-decoration: underline
 }
+
 
 .ct a {
     display: inline-flex;
     align-items: center;
     gap: 10px
 }
+
 
 .ct svg {
     width: 22px;
@@ -261,11 +302,13 @@ footer a:hover {
     stroke-linejoin: round
 }
 
+
 .pay {
     grid-template-columns: repeat(4, minmax(0, 64px));
     gap: 10px;
     justify-content: center
 }
+
 
 .pay li {
     width: 100%;
@@ -278,10 +321,12 @@ footer a:hover {
     font: 800 .72rem Nunito, sans-serif
 }
 
+
 @media(max-width:900px) {
     .top {
         grid-template-columns: 1fr auto
     }
+
 
     .mid {
         grid-column: 1/-1;
@@ -289,57 +334,69 @@ footer a:hover {
         width: 100%
     }
 
+
     .fg {
         grid-template-columns: repeat(2, 1fr)
     }
 }
+
 
 @media(max-width:560px) {
     .top {
         gap: 12px
     }
 
+
     .script {
         font-size: 1.9rem
     }
+
 
     .serif {
         font-size: 1.05rem;
         padding-left: 1.3rem
     }
 
+
     .logo .paw {
         width: 42px;
         height: 42px
     }
 
+
     .actions {
         gap: 6px
     }
+
 
     .ic {
         width: 40px;
         height: 40px
     }
 
+
     .ic svg {
         width: 21px;
         height: 21px
     }
 
+
     .user {
         font-size: .68rem
     }
+
 
     .user svg {
         width: 40px;
         height: 40px
     }
 
+
     .fg {
         grid-template-columns: 1fr
     }
 }
+
 
 /* Página de produtos */
 .catbar {
@@ -349,6 +406,7 @@ footer a:hover {
     border-top: 1px solid var(--beige);
     border-bottom: 1px solid var(--beige)
 }
+
 
 .catbar a {
     display: flex;
@@ -361,14 +419,17 @@ footer a:hover {
     transition: background .2s
 }
 
+
 .catbar a:first-child {
     border-left: 0;
     padding-left: 6px
 }
 
+
 .catbar a:hover {
     background: var(--beige)
 }
+
 
 .catbar svg {
     width: 22px;
@@ -379,26 +440,31 @@ footer a:hover {
     stroke-linecap: round
 }
 
+
 .crumbs {
     font-size: .85rem;
     color: var(--moss);
     margin: 16px 0 4px
 }
 
+
 .crumbs a {
     text-decoration: underline;
     text-underline-offset: 2px
 }
+
 
 .crumbs [aria-current] {
     color: var(--bark);
     font-weight: 700
 }
 
+
 .titulo {
     font: 700 clamp(1.8rem, 3.6vw, 2.4rem)/1.2 Lora, serif;
     margin: 8px 0 28px
 }
+
 
 .shop {
     display: grid;
@@ -408,17 +474,20 @@ footer a:hover {
     margin-bottom: 72px
 }
 
+
 .filters {
     border-right: 1px solid var(--beige);
     padding-right: 24px;
     min-height: 380px
 }
 
+
 .filters h2 {
     font-size: 1.15rem;
     font-weight: 800;
     margin-bottom: 16px
 }
+
 
 fieldset {
     border: 0;
@@ -427,11 +496,13 @@ fieldset {
     margin-bottom: 22px
 }
 
+
 legend {
     font-weight: 800;
     padding: 0;
     margin-bottom: 8px
 }
+
 
 .opt {
     display: flex;
@@ -441,12 +512,14 @@ legend {
     cursor: pointer
 }
 
+
 .opt input {
     width: 18px;
     height: 18px;
     margin: 0;
     accent-color: var(--olive)
 }
+
 
 .clear {
     border: 0;
@@ -459,9 +532,11 @@ legend {
     cursor: pointer
 }
 
+
 .clear:hover {
     color: var(--moss)
 }
+
 
 .grid {
     display: grid;
@@ -470,6 +545,7 @@ legend {
     list-style: none;
     padding: 0
 }
+
 
 .card {
     display: flex;
@@ -481,10 +557,12 @@ legend {
     transition: box-shadow .2s, transform .2s
 }
 
+
 .card:hover {
     box-shadow: 0 10px 24px rgba(37, 38, 32, .12);
     transform: translateY(-2px)
 }
+
 
 .pic {
     background: #ECE5D4;
@@ -494,10 +572,12 @@ legend {
     border-bottom: 1px solid var(--beige)
 }
 
+
 .pic svg {
     width: 86%;
     height: 86%
 }
+
 
 .info {
     display: grid;
@@ -507,10 +587,12 @@ legend {
     align-content: start
 }
 
+
 .nome {
     font-size: 1.05rem;
     font-weight: 800
 }
+
 
 .rate {
     display: flex;
@@ -520,6 +602,7 @@ legend {
     font-style: italic;
     color: var(--moss)
 }
+
 
 .stars {
     --v: 0;
@@ -533,6 +616,7 @@ legend {
     color: transparent
 }
 
+
 .buy {
     display: flex;
     align-items: flex-end;
@@ -541,6 +625,7 @@ legend {
     margin-top: 8px
 }
 
+
 .preco {
     display: block;
     font-size: 1.65rem;
@@ -548,12 +633,14 @@ legend {
     line-height: 1.1
 }
 
+
 .parc {
     display: block;
     font-size: .78rem;
     font-weight: 600;
     color: var(--moss)
 }
+
 
 .add {
     flex: none;
@@ -569,10 +656,12 @@ legend {
     transition: background .2s, color .2s
 }
 
+
 .add:hover {
     background: var(--olive);
     color: var(--beige)
 }
+
 
 .add svg {
     width: 24px;
@@ -584,17 +673,20 @@ legend {
     stroke-linejoin: round
 }
 
+
 .vazio {
     padding: 32px 0;
     color: var(--moss);
     font-weight: 700
 }
 
+
 @media(max-width:800px) {
     .shop {
         grid-template-columns: 1fr;
         gap: 20px
     }
+
 
     .filters {
         border-right: 0;
@@ -603,6 +695,7 @@ legend {
         min-height: 0
     }
 
+
     .opts {
         display: flex;
         flex-wrap: wrap;
@@ -610,17 +703,21 @@ legend {
     }
 }
 
+
 @media(prefers-reduced-motion:reduce) {
+
 
     .card,
     .catbar a {
         transition: none
     }
 
+
     .card:hover {
         transform: none
     }
 }
+
 
 .resumo {
     margin: 0 0 14px;
@@ -629,19 +726,23 @@ legend {
     color: var(--moss)
 }
 
+
 .pic img {
     width: 100%;
     height: 100%;
     object-fit: cover
 }
 
+
 .card {
     position: relative
 }
 
+
 .nome a:hover {
     text-decoration: underline
 }
+
 
 .nome a::after {
     content: "";
@@ -649,15 +750,18 @@ legend {
     inset: 0
 }
 
+
 .add {
     position: relative;
     z-index: 1
 }
 
+
 .add.ok {
     background: var(--olive);
     color: var(--beige)
 }
+
 
 .toast {
     position: fixed;
@@ -679,11 +783,13 @@ legend {
     transition: opacity .25s, translate .25s
 }
 
+
 .toast.on {
     opacity: 1;
     pointer-events: auto;
     translate: -50% 0
 }
+
 
 .toast a {
     margin-left: 6px;
@@ -691,6 +797,7 @@ legend {
     text-decoration: underline;
     white-space: nowrap
 }
+
 
 @media(prefers-reduced-motion:reduce) {
     .toast {
