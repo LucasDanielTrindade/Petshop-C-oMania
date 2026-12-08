@@ -1,0 +1,17 @@
+IMAGENS DO SITE - CãoMania PetShop
+
+categorias/  -> JÁ INCLUÍDAS (desenhos extraídos do wireframe: alimentos, brinquedos,
+                higiene, acessorios, cachorro, gato). PNG com fundo transparente.
+
+banners/     -> COLOQUE AQUI 3 fotos reais (paisagem, ideal 1200x600, AVIF):
+                banner-cachorro.avif   (cachorro feliz)
+                banner-gato.avif       (gato em casa)
+                banner-produtos.avif   (ração, bola, brinquedos)
+
+painel/      -> COLOQUE AQUI 2 fotos reais (retrato ou quadrada, ideal 900x1000, AVIF):
+                painel-login.avif
+                painel-cadastro.avif
+
+Os produtos usam as fotos dos links em Dados/produtos.json (já são fotos reais).
+Se um arquivo ainda não existir, o site mostra a caixa neutra do wireframe no lugar.
+Use fotos suas ou de bancos gratuitos (Unsplash, Pexels), respeitando a licença.

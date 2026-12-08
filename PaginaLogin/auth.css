@@ -5,8 +5,7 @@
     --fern: #848C66;
     --beige: #D5CAB3;
     --cream: #F6F2E8;
-    /* Para usar sua imagem no painel esquerdo, troque por: --painel-img:url("imagens/painel.jpg"); */
-    --painel-img: none
+    --painel-img: url("../Imagens/painel/painel-login.avif")
 }
 
 * {
